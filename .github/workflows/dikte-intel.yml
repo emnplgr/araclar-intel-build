@@ -125,6 +125,8 @@ jobs:
           $PB -c "Set :LSMinimumSystemVersion 14.0" "$P"
           plutil -replace CFBundleName -string "Dikte" "$P"
           plutil -replace CFBundleDisplayName -string "Dikte" "$P"
+          # Otomatik guncelleme kapali: yukaridaki (arm64) surum Intel uygulamanin ustune yazilmasin
+          plutil -replace LSEnvironment -json '{"HEX_DISABLE_UPDATES":"1"}' "$P"
           xattr -cr "$DEST"
           codesign --force --sign - "$DEST/Contents/Library/HexMicrophone.driver"
           codesign --force --sign - --identifier anomaly.hex.scrawl-helper "$DEST/Contents/MacOS/scrawl-helper"
