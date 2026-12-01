@@ -35,6 +35,7 @@ jobs:
         run: |
           sed -i '' 's/macosx15.0/macosx14.0/g' build.rs
           sed -i '' 's/macos15.0/macos14.0/g' crates/capture/build.rs
+          sed -i '' 's/defer { output.close() }/defer { if #available(macOS 15.0, *) { output.close() } }/' src/meeting_import.swift
           sed -i '' 's/MACOSX_DEPLOYMENT_TARGET=15.0/MACOSX_DEPLOYMENT_TARGET=14.0/; s/--minimum-deployment-target 15.0/--minimum-deployment-target 14.0/' scripts/build-app.sh
           sed -i '' 's|cargo build --locked --release|cargo build --locked --release --target x86_64-apple-darwin|' scripts/build-app.sh
           sed -i '' 's|\$root/target/release/|$root/target/x86_64-apple-darwin/release/|g' scripts/build-app.sh
