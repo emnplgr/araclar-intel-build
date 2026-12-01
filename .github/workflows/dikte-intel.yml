@@ -38,6 +38,11 @@ jobs:
           sed -i '' 's/defer { output.close() }/defer { if #available(macOS 15.0, *) { output.close() } }/' src/meeting_import.swift
           sed -i '' 's/"tr" | "ms" | "fil" | "fa" | "mk" => &\[(WhisperLargeV3Turbo, Recommended)\],/"tr" => \&[(TranscriptionModelId::Nemotron35Asr, Recommended), (WhisperLargeV3Turbo, Vocabulary)], "ms" | "fil" | "fa" | "mk" => \&[(WhisperLargeV3Turbo, Recommended)],/' src/transcription/models.rs
           grep -n 'Nemotron35Asr, Recommended' src/transcription/models.rs
+          # Hafiflik: bosta modeli bellekten at (5 dk), mikrofonu birak, sesleri kapat
+          sed -i '' 's/unload_idle: false,/unload_idle: true,/; s/unload_idle_minutes: 15,/unload_idle_minutes: 5,/' src/app_settings/labs.rs
+          sed -i '' 's/^\( *\)release_microphone_while_idle: false,/\1release_microphone_while_idle: true,/; s/^\( *\)sound_effects: true,/\1sound_effects: false,/' src/app_settings.rs
+          grep -n 'unload_idle: true\|unload_idle_minutes: 5' src/app_settings/labs.rs
+          grep -n 'release_microphone_while_idle: true\|sound_effects: false' src/app_settings.rs
           sed -i '' 's/MACOSX_DEPLOYMENT_TARGET=15.0/MACOSX_DEPLOYMENT_TARGET=14.0/; s/--minimum-deployment-target 15.0/--minimum-deployment-target 14.0/' scripts/build-app.sh
           sed -i '' 's|cargo build --locked --release|cargo build --locked --release --target x86_64-apple-darwin|' scripts/build-app.sh
           sed -i '' 's|\$root/target/release/|$root/target/x86_64-apple-darwin/release/|g' scripts/build-app.sh
